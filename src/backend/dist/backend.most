@@ -1,0 +1,80 @@
+// Version: 1.0.0
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type PlaylistId__689601730 = Nat;
+type PlaylistId__759610103 = PlaylistId__689601730;
+type Playlist__977074681 =
+  {
+    createdAt : Timestamp__966827533;
+    description : Text;
+    id : PlaylistId__759610103;
+    name : Text;
+    ownerId : UserId__477866996;
+    songIds : [SongId__372816005]
+  };
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type SongId__372816005 = SongId__860514238;
+type SongId__860514238 = Nat;
+type Song__1025213389 =
+  {
+    album : Text;
+    artist : Text;
+    audioUrl : Text;
+    coverUrl : Text;
+    duration : Nat;
+    genre : Text;
+    id : SongId__372816005;
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__966827533 = Timestamp__301639476;
+type UserId__158757552 = Principal;
+type UserId__477866996 = UserId__158757552;
+type User__486540900 =
+  {
+    createdAt : Timestamp__966827533;
+    principal : UserId__477866996;
+    username : Text
+  };
+actor {
+  stable favorites :
+    {
+      var root :
+        Node__46230540<UserId__477866996, Set__532252804<SongId__372816005>>;
+      var size : Nat__490723111
+    };
+  stable nextPlaylistId : {var value : Nat};
+  stable nextSongId : {var value : Nat};
+  stable playlists :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Playlist__977074681]];
+      var elementIndex : Nat__490723111
+    };
+  stable songs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Song__1025213389]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__477866996, User__486540900>;
+      var size : Nat__490723111
+    }
+};

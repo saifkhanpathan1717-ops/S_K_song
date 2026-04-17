@@ -1,0 +1,21 @@
+{
+  "overview": "A Spotify-inspired music streaming app with a browsable song library, audio player with full playback controls, playlist management, and user authentication via Internet Identity.",
+  "features": [
+    "Internet Identity login and user profiles",
+    "Browse and search song library by title, artist, or genre",
+    "Persistent audio player with play/pause/skip and seek",
+    "Create and manage playlists",
+    "Favorite tracks with dedicated library section",
+    "Responsive sidebar layout with mobile support"
+  ],
+  "category": "entertainment",
+  "tags": [
+    "music",
+    "streaming",
+    "spotify",
+    "audio",
+    "playlist",
+    "player"
+  ],
+  "last_updated": "2026-04-17T09:47:11.207Z"
+}

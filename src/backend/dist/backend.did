@@ -1,0 +1,47 @@
+type UserId = principal;
+type User = 
+ record {
+   createdAt: Timestamp;
+   "principal": UserId;
+   username: text;
+ };
+type Timestamp = int;
+type SongId = nat;
+type Song = 
+ record {
+   album: text;
+   artist: text;
+   audioUrl: text;
+   coverUrl: text;
+   duration: nat;
+   genre: text;
+   id: SongId;
+   title: text;
+ };
+type PlaylistId = nat;
+type Playlist = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   id: PlaylistId;
+   name: text;
+   ownerId: UserId;
+   songIds: vec SongId;
+ };
+service : {
+  addSongToPlaylist: (playlistId: PlaylistId, songId: SongId) -> (bool);
+  createPlaylist: (name: text, description: text) -> (Playlist);
+  deletePlaylist: (id: PlaylistId) -> (bool);
+  favoriteSong: (songId: SongId) -> ();
+  filterByGenre: (genre: text) -> (vec Song) query;
+  getAllSongs: () -> (vec Song) query;
+  getMe: () -> (opt User) query;
+  getMyFavorites: () -> (vec SongId) query;
+  getMyPlaylists: (owner: UserId) -> (vec Playlist) query;
+  getOrCreateUser: () -> (User);
+  getPlaylistById: (id: PlaylistId) -> (opt Playlist) query;
+  getSongById: (id: SongId) -> (opt Song) query;
+  removeSongFromPlaylist: (playlistId: PlaylistId, songId: SongId) -> (bool);
+  searchSongs: (term: text) -> (vec Song) query;
+  unfavoriteSong: (songId: SongId) -> ();
+}
